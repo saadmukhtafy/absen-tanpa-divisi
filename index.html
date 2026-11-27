@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Absensi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <label class="logo-wrap" title="Klik untuk mengganti logo">
+        <img id="logo" src="logo.svg" alt="Logo">
+        <input type="file" id="logoInput" accept="image/*" hidden>
+      </label>
+      <div>
+        <h1>Sistem Absensi</h1>
+        <p id="tanggalHariIni"></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statHadir">0</b><span>Hadir</span></div>
+      <div class="stat"><b id="statIzin">0</b><span>Izin</span></div>
+      <div class="stat"><b id="statTotal">0</b><span>Total</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Isi kehadiran</h2>
+      <form id="formAbsen" autocomplete="off">
+        <label>Nama lengkap
+          <input type="text" id="nama" required placeholder="Contoh: Siti Aisyah">
+        </label>
+        <label>Nama panggilan
+          <input type="text" id="panggilan" required placeholder="Contoh: Siti">
+        </label>
+        <label>Jurusan
+          <input type="text" id="jurusan" required placeholder="Contoh: Teknik Informatika">
+        </label>
+
+        <fieldset>
+          <legend>Kehadiran</legend>
+          <div class="choice">
+            <input type="radio" name="status" id="hadir" value="Hadir" checked>
+            <label for="hadir">Hadir</label>
+            <input type="radio" name="status" id="izin" value="Izin">
+            <label for="izin">Izin</label>
+          </div>
+        </fieldset>
+
+        <label>Keterangan
+          <textarea id="keterangan" rows="3" placeholder="Opsional. Wajib diisi jika izin."></textarea>
+        </label>
+
+        <button type="submit" class="btn primary">Simpan absen</button>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-head">
+        <h2>Daftar absen</h2>
+        <div class="actions">
+          <button class="btn primary" id="btnPdf">Unduh PDF</button>
+          <button class="btn ghost" id="btnExport">Simpan data.json</button>
+          <label class="btn ghost">Muat data.json
+            <input type="file" id="importInput" accept="application/json" hidden>
+          </label>
+          <button class="btn danger" id="btnHapusSemua">Hapus semua</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="cari" placeholder="Cari nama, panggilan, atau jurusan">
+        <select id="filterStatus">
+          <option value="">Semua status</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Izin">Izin</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th><th>Nama</th><th>Panggilan</th><th>Jurusan</th>
+              <th>Status</th><th>Keterangan</th><th>Waktu</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p id="kosong" class="empty">Belum ada data. Isi formulir di samping untuk mulai mengabsen.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
